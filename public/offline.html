@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#131010" />
+    <title>Sin conexión — ReelUs</title>
+    <!-- Página estática servida por el Service Worker cuando no hay red.
+         Todo va en línea: no puede depender de ningún CSS o JS externo. -->
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #131010;
+        color: #EDE2CE;
+        font-family: 'SF Mono', 'Roboto Mono', 'Courier New', monospace;
+        text-align: center;
+      }
+      .card {
+        max-width: 340px;
+        padding: 32px 24px;
+        border: 1px solid #3A312B;
+        border-radius: 16px;
+        background: #1D1917;
+      }
+      .dot {
+        width: 12px; height: 12px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: #D0342C;
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes pulse { 50% { opacity: .25; } }
+      @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 20px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        font-family: 'Arial Black', 'Helvetica Neue', Impact, sans-serif;
+      }
+      p { margin: 0 0 24px; font-size: 14px; line-height: 1.6; color: #8B7F72; }
+      button {
+        width: 100%;
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 10px;
+        background: #F2B705;
+        color: #131010;
+        font: inherit;
+        font-weight: 700;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      button:active { transform: scale(.98); }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="dot"></div>
+      <h1>Sin conexión</h1>
+      <p>No hemos podido cargar esta pantalla. Tus carretes siguen a salvo: vuelve a intentarlo cuando recuperes la señal.</p>
+      <button type="button" onclick="location.reload()">Reintentar</button>
+    </main>
+    <script>
+      // Recarga sola en cuanto el navegador detecta que ha vuelto la red.
+      addEventListener('online', () => location.reload());
+    </script>
+  </body>
+</html>

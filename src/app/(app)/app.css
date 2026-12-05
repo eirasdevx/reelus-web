@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ *  PALETA — dos revelados de la misma app
+ *
+ *  · Claro: la desechable de toda la vida sobre fondo de estudio. Blancos y
+ *    grises muy claros para el papel, el amarillo Kodak del frontal, el rojo
+ *    de la banda y el negro del cuerpo como tinta. El amarillo solo vale como
+ *    relleno —sobre blanco no se lee—, así que el acento escrito usa su
+ *    versión tostada (--c-yellow-ink).
+ *  · Oscuro: el laboratorio. Es exactamente la app de siempre.
+ *
+ *  El componente no conoce colores: todos los tokens de `C` apuntan aquí.
+ *  Base clara en :root, y el oscuro entra por el ajuste del sistema salvo que
+ *  data-theme diga otra cosa; data-theme gana en los dos sentidos.
+ * ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+
+  --c-bg: #F2F2F1;
+  --c-panel: #FFFFFF;
+  --c-card: #EBEAE7;
+  --c-line: #D6D4CF;
+  --c-line-soft: rgba(28, 25, 23, 0.14);
+
+  --c-ink: #16130F;
+  /* Los rótulos monoespaciados son diminutos: el gris tiene que aguantar el
+     contraste incluso sobre las tarjetas, no solo sobre el blanco. */
+  --c-muted: #625C57;
+
+  /* El amarillo y el rojo son LOS de la caja: el amarillo del cartón y el rojo
+     de la banda que lo cruza. No se retocan por gusto —son la marca—, y quien
+     necesite un acento escrito usa --c-yellow-ink, que es el mismo tono
+     tostado hasta que se lee sobre blanco. */
+  --c-yellow: #FFB81C;
+  --c-yellow-ink: #8A5600;
+  --c-on-yellow: #16130F;
+  --c-amber: #A9560A;
+  --c-orange: #D1400E;
+  --c-red: #E4002B;
+
+  /* La banda roja del frontal, siempre en el mismo orden: amarillo y luego
+     rojo, de izquierda a derecha. */
+  --c-brand-red: #E4002B;
+  --c-band: linear-gradient(90deg, var(--c-yellow) 0 58%, var(--c-brand-red) 58% 100%);
+
+  --c-tint-yellow: rgba(255, 184, 28, 0.24);
+  --c-tint-amber: rgba(169, 86, 10, 0.12);
+  --c-tint-red: rgba(228, 0, 43, 0.10);
+  --c-tint-muted: rgba(98, 92, 87, 0.12);
+  --c-glow-yellow: rgba(255, 184, 28, 0.50);
+  --c-red-soft: rgba(228, 0, 43, 0.42);
+  --c-amber-ghost: rgba(169, 86, 10, 0.28);
+
+  /* Perforaciones de la tira y botón de disparo en reposo. */
+  --c-sprocket: #CFCCC5;
+  --c-shutter-off: #DEDBD4;
+
+  /* Relieve. En claro la app es de cartón sobre una mesa, así que la sombra es
+     gris neutra y muy corta; el "lift" solo entra al pasar por encima. */
+  --c-shadow: 0 1px 2px rgba(22, 19, 15, 0.06);
+  --c-shadow-lift: 0 2px 4px rgba(22, 19, 15, 0.07), 0 12px 28px rgba(22, 19, 15, 0.12);
+
+  /* Avatares: el tono lo pone el uid, la saturación y el brillo el tema. */
+  --c-avatar-bg: 62% 87%;
+  --c-avatar-line: 45% 64%;
+  --c-avatar-ink: 58% 28%;
+
+  background: var(--c-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --c-bg: #131010;
+    --c-panel: #1D1917;
+    --c-card: #241E1B;
+    --c-line: #3A312B;
+    --c-line-soft: rgba(58, 49, 43, 0.5);
+
+    --c-ink: #EDE2CE;
+    --c-muted: #8B7F72;
+
+    --c-yellow: #F2B705;
+    --c-yellow-ink: #F2B705;
+    --c-on-yellow: #191412;
+    --c-amber: #E08A1E;
+    --c-orange: #FF8A1F;
+    /* En oscuro el rojo se queda como estaba: el de la banda de claro
+       (#E4002B) aclarado para este fondo no llega al contraste mínimo con el
+       blanco que lleva encima, y ese blanco sobre rojo sale en el botón de
+       eliminar. */
+    --c-red: #D0342C;
+
+    --c-brand-red: #D0342C;
+    --c-band: linear-gradient(90deg, var(--c-yellow) 0 58%, var(--c-brand-red) 58% 100%);
+
+    --c-tint-yellow: rgba(242, 183, 5, 0.13);
+    --c-tint-amber: rgba(224, 138, 30, 0.12);
+    --c-tint-red: rgba(208, 52, 44, 0.12);
+    --c-tint-muted: rgba(139, 127, 114, 0.12);
+    --c-glow-yellow: rgba(242, 183, 5, 0.35);
+    --c-red-soft: rgba(208, 52, 44, 0.45);
+    --c-amber-ghost: rgba(224, 138, 30, 0.25);
+
+    --c-sprocket: #131010;
+    --c-shutter-off: #4A2320;
+
+    /* En el laboratorio no hay luz que proyecte sombras grises: el relieve lo
+       da el negro, más profundo y sin tinte. */
+    --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --c-shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.45), 0 12px 28px rgba(0, 0, 0, 0.5);
+
+    --c-avatar-bg: 42% 22%;
+    --c-avatar-line: 50% 38%;
+    --c-avatar-ink: 70% 72%;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-bg: #131010;
+  --c-panel: #1D1917;
+  --c-card: #241E1B;
+  --c-line: #3A312B;
+  --c-line-soft: rgba(58, 49, 43, 0.5);
+
+  --c-ink: #EDE2CE;
+  --c-muted: #8B7F72;
+
+  --c-yellow: #F2B705;
+  --c-yellow-ink: #F2B705;
+  --c-on-yellow: #191412;
+  --c-amber: #E08A1E;
+  --c-orange: #FF8A1F;
+  /* En oscuro el rojo se queda como estaba: el de la banda de claro (#E4002B)
+     aclarado para este fondo no llega al contraste mínimo con el blanco que
+     lleva encima, y ese blanco sobre rojo sale en el botón de eliminar. */
+  --c-red: #D0342C;
+
+  --c-brand-red: #D0342C;
+  --c-band: linear-gradient(90deg, var(--c-yellow) 0 58%, var(--c-brand-red) 58% 100%);
+
+  --c-tint-yellow: rgba(242, 183, 5, 0.13);
+  --c-tint-amber: rgba(224, 138, 30, 0.12);
+  --c-tint-red: rgba(208, 52, 44, 0.12);
+  --c-tint-muted: rgba(139, 127, 114, 0.12);
+  --c-glow-yellow: rgba(242, 183, 5, 0.35);
+  --c-red-soft: rgba(208, 52, 44, 0.45);
+  --c-amber-ghost: rgba(224, 138, 30, 0.25);
+
+  --c-sprocket: #131010;
+  --c-shutter-off: #4A2320;
+
+  --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --c-shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.45), 0 12px 28px rgba(0, 0, 0, 0.5);
+
+  --c-avatar-bg: 42% 22%;
+  --c-avatar-line: 50% 38%;
+  --c-avatar-ink: 70% 72%;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--c-bg); }
+body { min-height: 100dvh; }
+button, input, textarea { font: inherit; }
+button { appearance: none; }
+img { display: block; }
+
+/* El destello gris de Android al tocar cualquier cosa se comía el `:active`
+ * propio de los botones, que es el que da la sensación de disparador. */
+button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
+
+.active\:scale-98:active { transform: scale(.98); }
+
+/* ------------------------------------------------------------------ *
+ *  UTILIDADES DE MARCA
+ *
+ *  Tres piezas que se repiten por toda la app y que antes cada pantalla
+ *  reinventaba con estilos en línea. Aquí, además, cuestan un nombre de clase
+ *  en vez de un objeto nuevo en cada render.
+ * ------------------------------------------------------------------ */
+
+/* La banda del frontal: amarillo y rojo cortados en seco, sin degradado entre
+ * ellos. Es la firma visual de la caja y aparece bajo cada cabecera. */
+.kx-band {
+  height: 4px;
+  background: var(--c-band);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* La cinta perforada. Las perforaciones se pintan con un degradado repetido y
+ * no con catorce <div>: la tira sale en la home, en el muestrario, en los
+ * créditos y arriba y abajo de cada carrete. */
+.kx-tape {
+  height: 9px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 7px,
+    var(--c-sprocket) 7px 16px,
+    transparent 16px 23px
+  );
+  background-position: center;
+  background-repeat: repeat-x;
+  background-size: auto 7px;
+  opacity: 0.85;
+}
+
+/* Relieve al pasar por encima. Solo con ratón: en táctil no hay hover y el
+ * navegador lo deja pegado tras el toque. */
+.kx-lift { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+@media (hover: hover) {
+  .kx-lift:hover { transform: translateY(-2px); box-shadow: var(--c-shadow-lift); }
+}
+/* Y va DESPUÉS del hover a propósito: las dos reglas pintan `transform` con la
+ * misma especificidad, así que con el ratón encima el elevado se comía el
+ * hundido del clic y la tarjeta no acusaba la pulsación. */
+.kx-lift:active { transform: scale(.98); }
+
+/* El foco de teclado se veía como un contorno azul del sistema sobre el
+ * amarillo. Este es el mismo amarillo de la marca y se ve en los dos temas. */
+:focus-visible {
+  outline: 2px solid var(--c-yellow);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* En un campo de texto el contorno separado queda flotando: aquí el foco se
+ * enseña encendiendo su propio borde y un halo pegado.
+ *
+ * El `!important` no es pereza: el borde de los campos va en un estilo en
+ * línea compartido (`inputStyle`), y un estilo en línea gana a cualquier regla
+ * de hoja por específica que sea. */
+input:focus-visible, textarea:focus-visible {
+  outline: none;
+  border-color: var(--c-yellow) !important;
+  box-shadow: 0 0 0 3px var(--c-tint-yellow);
+}
+
+/* Entrada de las tarjetas de inicio: suben un par de píxeles al aparecer, en
+ * cascada corta. El retardo lo pone cada tarjeta con --kx-delay. */
+@keyframes kx-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.kx-rise {
+  animation: kx-rise .34s cubic-bezier(.2, .7, .3, 1) both;
+  animation-delay: var(--kx-delay, 0ms);
+}
+
+/* El aviso entra desde abajo, que es de donde sale. */
+@keyframes kx-toast {
+  from { opacity: 0; transform: translate(-50%, 14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.kx-toast { animation: kx-toast .22s ease-out both; }
+
+/* Quien pide menos movimiento no ve ninguno: las animaciones son adorno, y la
+ * app tiene que quedar exactamente igual de usable sin ellas. */
+@media (prefers-reduced-motion: reduce) {
+  .kx-rise, .kx-toast { animation: none; }
+  .kx-lift { transition: none; }
+  @media (hover: hover) {
+    .kx-lift:hover { transform: none; }
+  }
+}

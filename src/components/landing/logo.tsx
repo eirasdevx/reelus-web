@@ -1,0 +1,38 @@
+/** El logo de ReelUs: la cámara en trazo naranja y rojo. Mismo dibujo que el icono de la app. */
+export function LogoMark({ className, strokeWidth = 14 }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg
+      viewBox="500 640 932 650"
+      className={className}
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={strokeWidth}
+      aria-hidden="true"
+    >
+      <g stroke="#F5A23A">
+        <path d="M810 757H567a40 40 0 0 0-40 40v418a40 40 0 0 0 40 40h798a40 40 0 0 0 40-40V797a40 40 0 0 0-40-40h-213" />
+        <path d="M527 920h213q20 0 28-20l70-200q8-24 32-24h192q24 0 32 24l72 200q8 20 28 20h56" />
+        <circle cx="966" cy="1022" r="180" />
+        <circle cx="966" cy="1022" r="138" />
+        <path d="M868 1025a100 100 0 0 1 100-100" />
+        <rect x="1203" y="797" width="145" height="83" rx="10" />
+      </g>
+      <g stroke="#A84A3E">
+        <path d="M622 757v-27q0-12 12-12h89q12 0 12 12v27" />
+        <path d="M918 717h104q8 0 10 8l13 67q2 11-9 11H902q-11 0-9-11l15-67q2-8 10-8z" />
+        <path d="M527 875h113q37 0 37 37v343" />
+        <path d="M1250 920h155M1248 925c42 115 2 255-103 325" />
+      </g>
+    </svg>
+  );
+}
+
+export function Wordmark() {
+  return (
+    <span className="flex items-center gap-2.5">
+      <LogoMark className="h-7 w-auto" strokeWidth={22} />
+      <span className="font-display text-lg tracking-tight text-ink">ReelUs</span>
+    </span>
+  );
+}

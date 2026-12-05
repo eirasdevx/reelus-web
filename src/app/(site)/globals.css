@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/*
+ * Paleta de ReelUs: el laboratorio oscuro de la app (visor y tema oscuro), el amarillo del
+ * cartón de la desechable, el rojo de la banda y el naranja/rojo del logo.
+ */
+@theme {
+  --color-bg: #121010;
+  --color-panel: #1b1715;
+  --color-card: #241e1b;
+  --color-line: #3a312b;
+  --color-ink: #ede2ce;
+  --color-muted: #a3978a;
+  --color-yellow: #f2b705;
+  --color-amber: #e08a1e;
+  --color-red: #d0342c;
+  --color-logo: #f5a23a;
+  --color-logo-red: #a84a3e;
+  --color-film: #5c3a1c;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+/* Foco siempre visible al navegar con teclado. */
+:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Perforaciones de película (bordes de las tiras). */
+.sprockets {
+  background-image: radial-gradient(circle at center, var(--color-bg) 0 38%, transparent 40%);
+  background-size: 18px 100%;
+  background-repeat: repeat-x;
+}
