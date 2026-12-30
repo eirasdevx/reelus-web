@@ -3,9 +3,8 @@ import { site } from "@/lib/site";
 
 type Variant = "solid" | "ghost";
 
-/* La fuente va directa a la variable de next/font: `font-display` no la recoge en esta parte. */
 const base =
-  "group inline-flex items-center justify-center whitespace-nowrap font-[family-name:var(--font-inter)] font-semibold tracking-[-0.01em]";
+  "group inline-flex items-center justify-center whitespace-nowrap font-sans font-semibold tracking-[-0.01em]";
 
 const sizes = {
   sm: "min-h-10 gap-1.5 rounded-lg px-4 text-sm",

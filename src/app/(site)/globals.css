@@ -17,7 +17,13 @@
   --color-logo: #f5a23a;
   --color-logo-red: #a84a3e;
   --color-film: #5c3a1c;
+}
 
+/*
+ * `inline`: next/font define sus variables en el <div> del layout, no en :root. Sin él, estas
+ * se resolverían en :root, donde aún no existen, y saldría la letra del sistema.
+ */
+@theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
