@@ -31,12 +31,7 @@ export function Header() {
           <a href="#app-o-web" className="hover:text-ink">App o web</a>
           <a href="#privacidad" className="hover:text-ink">Privacidad</a>
         </nav>
-        <a
-          href={site.webAppUrl}
-          className="rounded-md bg-yellow px-3.5 py-2 font-display text-xs uppercase tracking-wide text-bg hover:bg-[#ffc933]"
-        >
-          Entrar <span aria-hidden="true">→</span>
-        </a>
+        <WebAppButton size="sm" label="Entrar" />
       </div>
     </header>
   );
