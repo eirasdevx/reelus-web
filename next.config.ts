@@ -14,6 +14,10 @@ const SUPABASE_ORIGIN = (() => {
 })();
 const SUPABASE_WS = SUPABASE_ORIGIN.replace(/^https:/, 'wss:');
 
+/* React usa eval() en `next dev` para reconstruir las trazas de error. En producción no lo usa
+ * nunca, así que la web publicada no lo permite. */
+const DEV_EVAL = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '';
+
 /**
  * Política de contenido.
  *
@@ -29,7 +33,7 @@ const CSP = [
   "object-src 'none'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${DEV_EVAL}`,
   "style-src 'self' 'unsafe-inline'",
   // data: para las muestras de película reveladas en canvas; blob: para la foto
   // que se descarga desde el visor.
